@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="header-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M8 12l3 3 5-5"/>
+          </svg>
+        </div>
+        <h1>自媒体截图</h1>
+      </div>
+      <button id="sidepanelBtn" class="icon-btn" title="URL 预览截图">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="9" y1="3" x2="9" y2="21"/>
+          <circle cx="6" cy="12" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </header>
+
+    <div id="errorTip" class="error-tip" hidden></div>
+
+    <div class="preset-list" id="presetList"></div>
+
+    <div class="custom-section">
+      <div class="custom-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        自定义比例
+      </div>
+      <div class="custom-inputs">
+        <input type="number" id="customW" min="1" max="100" value="3" class="ratio-input">
+        <span class="ratio-sep">∶</span>
+        <input type="number" id="customH" min="1" max="100" value="4" class="ratio-input">
+        <button id="customBtn" class="custom-btn">截图</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/presets.js"></script>
+  <script src="../shared/platform-icons.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

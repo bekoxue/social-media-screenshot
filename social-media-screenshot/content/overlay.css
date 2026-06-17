@@ -1,0 +1,157 @@
+#sms-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  cursor: crosshair;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#sms-overlay * {
+  box-sizing: border-box;
+}
+
+#sms-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#sms-crop-box {
+  position: absolute;
+  border: 2px solid #ff4d4f;
+  cursor: move;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+}
+
+#sms-crop-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 33.33% 33.33%;
+  pointer-events: none;
+}
+
+.sms-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid #ff4d4f;
+  border-radius: 2px;
+}
+
+.sms-handle-tl { top: -6px; left: -6px; cursor: nw-resize; }
+.sms-handle-tr { top: -6px; right: -6px; cursor: ne-resize; }
+.sms-handle-bl { bottom: -6px; left: -6px; cursor: sw-resize; }
+.sms-handle-br { bottom: -6px; right: -6px; cursor: se-resize; }
+
+#sms-info-bar {
+  position: absolute;
+  top: -32px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#sms-info-bar .sms-ratio {
+  color: #ff9a9e;
+  font-weight: 600;
+}
+
+#sms-info-bar .sms-hint {
+  color: #faad14;
+  font-size: 11px;
+}
+
+#sms-toolbar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+#sms-size-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.68);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.sms-sc-label {
+  color: #ccc;
+  font-size: 12px;
+  user-select: none;
+}
+
+#sms-width-input {
+  width: 58px;
+  padding: 2px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+#sms-width-input::-webkit-inner-spin-button,
+#sms-width-input::-webkit-outer-spin-button {
+  opacity: 0.4;
+}
+
+#sms-width-input:focus {
+  border-color: #ff4d4f;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#sms-toolbar button {
+  padding: 6px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+#sms-toolbar button:hover {
+  opacity: 0.85;
+}
+
+#sms-btn-capture {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+#sms-btn-cancel {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
